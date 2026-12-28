@@ -1,0 +1,90 @@
+# Unity generated
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]serSettings/
+[Mm]emoryCaptures/
+.utmp/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.apk
+*.aab
+*.unitypackage
+
+# Editors and version control
+.vs/
+.vscode/
+.idea/
+.plastic/
+.DS_Store
+Thumbs.db
+
+# Keys
+.env
+.env.*
+*.private
+*.keystore
+*.jks
+
+# Not part of the project
+/Unity Hub/
+/LocalBackups/
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/New folder/
+/newC/
+/tmp-thermometer-inspect/
+/tmp_convert_glb.py
+
+# Licensed models, characters and animations. They can't be shared publicly.
+# See "Add the 3D models" in README.md.
+/Assets/HQ Hospital Room/
+/Assets/HQ Hospital Room.meta
+/Assets/Morgue Room PBR/
+/Assets/Morgue Room PBR.meta
+/Assets/ch1_4k/
+/Assets/ch1_4k.meta
+/Assets/PatientFemale/
+/Assets/PatientFemale.meta
+/Assets/PatientRealism/*.mesh
+/Assets/PatientRealism/*.mesh.meta
+/Assets/PatientAnimations/*.fbx
+/Assets/PatientAnimations/*.fbx.meta
+/Assets/Reallusion/
+/Assets/Reallusion.meta
+/Assets/Stethoscope/
+/Assets/Stethoscope.meta
+/Assets/ECG_Cart/
+/Assets/ECG_Cart.meta
+/Assets/PulseOximeter.fbx
+/Assets/PulseOximeter.fbx.meta
+/Assets/physical examination/*.fbx
+/Assets/physical examination/*.fbx.meta
+/Assets/physical examination/*.zip
+/Assets/physical examination/*.zip.meta
+/Assets/physical examination/PC868 Thermometer/
+/Assets/physical examination/PC868 Thermometer.meta
+/ECG_Cart_3D.zip
+
+# Installed by Unity
+/LocalPackages/
+/Assets/Convai SDK For Unity/
+/Assets/Convai SDK For Unity.meta
+/Assets/Samples/Timeline/
+/Assets/Samples/Timeline.meta
+
+# Sponsor logos and working files
+/Assets/Resources/ITQANSponsors/
+/Assets/Resources/ITQANSponsors.meta
+/Assets/Resources_dst/
+/Assets/Resources_dst.meta
+/Docs/*.zip
+/Docs/*.txt
+/Docs/*.md
+/PatientRealismShots/
+/EvaluatorReference/CODEX_IMPLEMENT_NEXT.txt

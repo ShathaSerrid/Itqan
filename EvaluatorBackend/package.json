@@ -1,0 +1,14 @@
+{
+  "name": "itqan-gemini-evaluator-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gemini evidence extraction for ITQAN, with loopback desktop and authenticated hosted modes.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

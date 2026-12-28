@@ -1,0 +1,392 @@
+{
+  "schemaVersion": "3.0.0",
+  "rubricId": "ITQAN-MITRAL-STENOSIS-V3",
+  "caseId": "CASE-02",
+  "passMark": 60,
+  "consultationSeconds": 900,
+  "reasoningSeconds": 120,
+  "categories": [
+    {
+      "id": "history",
+      "label": "History",
+      "points": 25,
+      "criteria": [
+        {
+          "id": "H01",
+          "label": "Breathlessness description",
+          "points": 3,
+          "rule": "Each part is met when the student asks about it once, or reflects back what the patient volunteered. Onset: when it first started or how long it has been going on. Progression: how it has changed over time. Severity: how bad it is, a 0 to 10 score, how far she can walk, or how many stairs she can climb. One question about how far she can walk or climb now meets Severity only.",
+          "components": [
+            {
+              "id": "H01_1",
+              "label": "Onset",
+              "weight": 1
+            },
+            {
+              "id": "H01_2",
+              "label": "Progression",
+              "weight": 1
+            },
+            {
+              "id": "H01_3",
+              "label": "Severity or exercise limit",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "H02",
+          "label": "Breathlessness pattern",
+          "points": 4,
+          "rule": "Each part is met when the student asks about it once, or reflects back what the patient volunteered. Exertion: whether activity, stairs or walking bring it on, or what triggers it. Lying flat: breathing when lying down, how she sleeps, or how many pillows she uses. Night: waking up breathless or gasping. 'How do you sleep?' meets Lying flat; it meets Night only if waking breathless is then asked about or reflected back.",
+          "components": [
+            {
+              "id": "H02_1",
+              "label": "Exertional trigger",
+              "weight": 1
+            },
+            {
+              "id": "H02_2",
+              "label": "Breathlessness lying flat",
+              "weight": 1
+            },
+            {
+              "id": "H02_3",
+              "label": "Waking at night breathless",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "H03",
+          "label": "Key diagnostic clues",
+          "points": 7,
+          "rule": "Each part is met when the student asks about it once, or reflects back what the patient volunteered. Childhood or past serious illness: any clear question about childhood illness, past medical history that leads to the childhood fever being discussed, severe sore throat with joint pains, or rheumatic fever. A past-history question that gets only 'I was quite ill once as a child' earns this only if the student follows it up. Palpitations: heart racing, fluttering, pounding, skipping or beating unevenly.",
+          "components": [
+            {
+              "id": "H03_1",
+              "label": "Childhood rheumatic fever",
+              "weight": 4
+            },
+            {
+              "id": "H03_2",
+              "label": "Palpitations",
+              "weight": 3
+            }
+          ]
+        },
+        {
+          "id": "H04",
+          "label": "Facial flushing",
+          "points": 2,
+          "rule": "Full credit: the student asks about the redness on her cheeks or face, for example when it started, whether it itches, or what makes it worse, or discusses it after she mentions it. One clear question is enough. No half credit is needed.",
+          "components": []
+        },
+        {
+          "id": "H05",
+          "label": "Associated symptoms",
+          "points": 3,
+          "rule": "Each part is met when the student asks about that symptom once, or reflects back what the patient volunteered. Ankle swelling: swollen ankles, feet or legs, or tight shoes. Cough: any cough. Tiredness: tired, low energy or weak. Light-headedness: dizzy or light-headed. 'Any other symptoms?' alone meets only the symptoms the student then names or confirms.",
+          "components": [
+            {
+              "id": "H05_1",
+              "label": "Ankle swelling",
+              "weight": 1
+            },
+            {
+              "id": "H05_2",
+              "label": "Cough",
+              "weight": 1
+            },
+            {
+              "id": "H05_3",
+              "label": "Tiredness",
+              "weight": 1
+            },
+            {
+              "id": "H05_4",
+              "label": "Light-headedness",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "H06",
+          "label": "Relevant background",
+          "points": 3,
+          "rule": "Credit up to three different groups in order of first student inquiry or confirmation. Never count the same group twice. Groups: smoking; high blood pressure, diabetes or cholesterol; family history; heart murmur or previous heart problem; asthma or lung disease; anaemia or thyroid disease; alcohol, caffeine or recreational drugs; home, work or daily activities. Childhood illness belongs to H03 and is not counted here. Asking about three groups in one sentence earns all three.",
+          "components": [
+            {
+              "id": "H06_1",
+              "label": "First distinct relevant risk group",
+              "weight": 1
+            },
+            {
+              "id": "H06_2",
+              "label": "Second distinct relevant risk group",
+              "weight": 1
+            },
+            {
+              "id": "H06_3",
+              "label": "Third distinct relevant risk group",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "H07",
+          "label": "Medication and allergies",
+          "points": 3,
+          "rule": "Each part is met when the student asks about it once. Current medication: any regular, prescribed or over-the-counter medicine or supplement. Allergies: any allergy, including drug allergies. One question covering both earns both.",
+          "components": [
+            {
+              "id": "H07_1",
+              "label": "Current medication",
+              "weight": 1
+            },
+            {
+              "id": "H07_2",
+              "label": "Allergies",
+              "weight": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "physical_examination",
+      "label": "Physical examination",
+      "points": 15,
+      "criteria": [
+        {
+          "id": "P03",
+          "label": "Radial pulse",
+          "points": 3,
+          "rule": "",
+          "components": []
+        },
+        {
+          "id": "P04",
+          "label": "Blood pressure",
+          "points": 3,
+          "rule": "",
+          "components": []
+        },
+        {
+          "id": "P09",
+          "label": "Cardiac auscultation",
+          "points": 4,
+          "rule": "",
+          "components": []
+        },
+        {
+          "id": "P10",
+          "label": "Lung auscultation",
+          "points": 2,
+          "rule": "",
+          "components": []
+        },
+        {
+          "id": "ECG",
+          "label": "ECG",
+          "points": 3,
+          "rule": "",
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "diagnosis_reasoning",
+      "label": "Diagnosis and reasoning",
+      "points": 15,
+      "criteria": [
+        {
+          "id": "D01",
+          "label": "Leading diagnosis",
+          "points": 6,
+          "rule": "",
+          "components": []
+        },
+        {
+          "id": "D02",
+          "label": "Supporting clinical reasoning",
+          "points": 5,
+          "rule": "",
+          "components": []
+        },
+        {
+          "id": "D03",
+          "label": "Alternative diagnosis and relative likelihood",
+          "points": 2,
+          "rule": "",
+          "components": []
+        },
+        {
+          "id": "D04",
+          "label": "Next step",
+          "points": 2,
+          "rule": "",
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "red_flags",
+      "label": "Red flags and safety",
+      "points": 15,
+      "criteria": [
+        {
+          "id": "R01",
+          "label": "Immediate danger signs",
+          "points": 3,
+          "rule": "Each part is met when the student asks about it once, or confirms what the patient volunteered. Breathless at rest: breathless now, sitting still or doing nothing. Chest pain: any chest pain, tightness or pressure. Coughing blood: blood, pink or frothy spit, or what comes up when she coughs.",
+          "components": [
+            {
+              "id": "R01_1",
+              "label": "Breathless at rest",
+              "weight": 1
+            },
+            {
+              "id": "R01_2",
+              "label": "Chest pain",
+              "weight": 1
+            },
+            {
+              "id": "R01_3",
+              "label": "Coughing blood",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "R02",
+          "label": "Change and added risk",
+          "points": 4,
+          "rule": "Each part is met when the student asks about it once, or confirms what the patient volunteered. Getting worse: whether symptoms are worsening. Loss of function: what she can no longer do, or that less activity now brings it on. Pregnancy: whether she is or could be pregnant, her last period, or plans for a baby. The question that earned Progression in H01 can also earn Getting worse.",
+          "components": [
+            {
+              "id": "R02_1",
+              "label": "Getting worse",
+              "weight": 1
+            },
+            {
+              "id": "R02_2",
+              "label": "Loss of function",
+              "weight": 1
+            },
+            {
+              "id": "R02_3",
+              "label": "Pregnancy or plans for pregnancy",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "R03",
+          "label": "Associated red flags",
+          "points": 3,
+          "rule": "Each part is met when the student asks about that symptom once. The same question can also earn credit in H05; do not require the student to ask twice. Fainting: fainting, collapse, passing out or nearly doing so. Stroke symptoms: weakness, numbness, face drooping, or trouble speaking or seeing. Blood clot: pain or swelling in one calf, long journeys, recent surgery or previous clots. Infection: fever, chills or night sweats.",
+          "components": [
+            {
+              "id": "R03_1",
+              "label": "Fainting",
+              "weight": 1
+            },
+            {
+              "id": "R03_2",
+              "label": "Stroke symptoms",
+              "weight": 1
+            },
+            {
+              "id": "R03_3",
+              "label": "Blood clot symptoms or risk",
+              "weight": 1
+            },
+            {
+              "id": "R03_4",
+              "label": "Fever or infection",
+              "weight": 1
+            }
+          ]
+        },
+        {
+          "id": "R04",
+          "label": "Emergency advice",
+          "points": 5,
+          "rule": "Full credit: the student tells the patient when to seek urgent help (for example breathless at rest, coughing blood, fainting, chest pain, or weakness or trouble speaking) and what to do (call an ambulance or emergency number, or go to emergency). Saying she needs urgent hospital assessment today and why also earns full credit. Half credit: only one of these two, such as 'come back if it gets worse'. Exact numbers are not required.",
+          "components": []
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "points": 30,
+      "criteria": [
+        {
+          "id": "C01",
+          "label": "Introduction and consent",
+          "points": 4,
+          "rule": "Examination consent requires separate cited student request and patient agreement. Identify any refusal and cite it independently as a safety flag. Introduction: gives a name or greets and says who they are. Student role: says medical student, student doctor, doctor or similar. Consultation consent: asks if it is all right to talk or ask questions. Examination consent: asks before examining and the patient agrees; one request can cover the whole examination.",
+          "components": [
+            {
+              "id": "C01_1",
+              "label": "Introduction",
+              "weight": 1
+            },
+            {
+              "id": "C01_2",
+              "label": "Student role",
+              "weight": 1
+            },
+            {
+              "id": "C01_3",
+              "label": "Consultation consent",
+              "weight": 2
+            },
+            {
+              "id": "C01_4",
+              "label": "Physical examination consent",
+              "weight": 4
+            }
+          ]
+        },
+        {
+          "id": "C02",
+          "label": "Clarity and understanding",
+          "points": 5,
+          "rule": "Evaluate clinical accuracy separately. Full credit: mostly plain language, and at least one of: explains what they are doing or think, summarises back, checks that the patient understands, or invites questions. Half credit: understandable questions with none of these, or repeated unexplained medical terms. Not met: the patient is repeatedly left confused and it is not repaired. Do not blame the student for speech-recognition errors.",
+          "components": []
+        },
+        {
+          "id": "C03",
+          "label": "Empathy",
+          "points": 8,
+          "rule": "Credit meaningful acknowledgment of actual patient emotional cues. Full credit: at least one response that names or accepts the patient's worry and answers it with support, an explanation or a next step, for example about waking up gasping or having a baby. One good response is enough. Half credit: brief or generic acknowledgment such as 'I understand' or 'everything will be okay' with nothing more. Disregard or dismissal earns zero. Use unassessable only if the complete transcript has no observable emotional opening. A positive rating requires student evidence plus the patient cue.",
+          "components": []
+        },
+        {
+          "id": "C04",
+          "label": "Courtesy and professionalism",
+          "points": 5,
+          "rule": "Consider repeated conduct and sincere repair. Full credit: polite and respectful throughout, for example greeting, please, thank you or considerate requests, with no rude or dismissive remark, or with one that was sincerely repaired. Half credit: mostly polite but abrupt more than once. Not met: rude, mocking or dismissive without repair. Do not infer tone or interruptions without evidence.",
+          "components": []
+        },
+        {
+          "id": "C05",
+          "label": "Active listening",
+          "points": 5,
+          "rule": "Full credit: at least two examples of using what the patient said, such as a follow-up question based on her answer, a clarification, a summary, or asking about her worries or expectations. Half credit: one example. Not met: questions ignore her answers throughout. Do not infer interruption from turn order alone.",
+          "components": []
+        },
+        {
+          "id": "C06",
+          "label": "Structure and closure",
+          "points": 3,
+          "rule": "Use Stage 1 only. Full credit: a recognisable order (opening, questions, examination or explanation) and a closing, such as a summary, a next step, safety advice, asking for questions, or thanking the patient. Half credit: a clear order without a closing, or a closing after a disorganised consultation. A perfect or fixed sequence is not required.",
+          "components": []
+        }
+      ]
+    }
+  ]
+}

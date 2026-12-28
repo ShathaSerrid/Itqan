@@ -1,0 +1,15 @@
+**
+!EvaluatorBackend/server.mjs
+!EvaluatorBackend/lib/
+!EvaluatorBackend/lib/*.mjs
+!EvaluatorBackend/scripts/
+!EvaluatorBackend/scripts/manage-accounts.mjs
+!EvaluatorReference/GEMINI_EVIDENCE_PROMPT_V2.txt
+!EvaluatorReference/GEMINI_EVIDENCE_PROMPT_V3.txt
+!EvaluatorReference/gemini_evidence_schema_v2.json
+!EvaluatorReference/gemini_evidence_schema_v3.json
+!Assets/Resources/EvaluatorConfig/stable_angina_rubric_v2.json
+!Assets/Resources/EvaluatorConfig/stable_angina_rubric_v3.json
+!Assets/Resources/EvaluatorConfig/stable_angina_case_v3.json
+!Assets/Resources/EvaluatorConfig/mitral_stenosis_rubric_v3.json
+!Assets/Resources/EvaluatorConfig/mitral_stenosis_case_v3.json

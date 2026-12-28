@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://itqan.local/schemas/gemini_evidence_v3.json",
+  "title": "ITQAN V3 conversational evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "sessionId",
+    "rubricId",
+    "transcriptQuality",
+    "examinationLogQuality",
+    "assessments",
+    "safetyFlags"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "3.0.0"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rubricId": {
+      "type": "string",
+      "const": "ITQAN-STABLE-ANGINA-V3"
+    },
+    "transcriptQuality": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "empty",
+        "unavailable"
+      ]
+    },
+    "examinationLogQuality": {
+      "type": "string",
+      "enum": [
+        "instrumented",
+        "partially_instrumented",
+        "not_instrumented",
+        "unavailable"
+      ]
+    },
+    "assessments": {
+      "type": "array",
+      "minItems": 34,
+      "maxItems": 34,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "criterionId",
+          "rating",
+          "feedbackClassification",
+          "evidence",
+          "explanation"
+        ],
+        "properties": {
+          "criterionId": {
+            "type": "string",
+            "enum": [
+              "H01",
+              "H02",
+              "H03",
+              "H04",
+              "H05",
+              "H06",
+              "H07",
+              "H08",
+              "P01",
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P09",
+              "P10",
+              "P11",
+              "D01",
+              "D02",
+              "D03",
+              "D04",
+              "R01",
+              "R02",
+              "R03",
+              "R04",
+              "R05",
+              "C01",
+              "C02",
+              "C03",
+              "C04",
+              "C05",
+              "C06"
+            ]
+          },
+          "rating": {
+            "type": "string",
+            "enum": [
+              "met",
+              "partially_met",
+              "not_met",
+              "insufficient_evidence"
+            ]
+          },
+          "feedbackClassification": {
+            "type": "string",
+            "enum": [
+              "demonstrated_strength",
+              "partial_performance",
+              "successful_repair",
+              "observed_misconduct",
+              "omitted_requirement",
+              "unassessable",
+              "technical_limitation"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "source",
+                "referenceId",
+                "quote"
+              ],
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "transcript",
+                    "examination_log"
+                  ]
+                },
+                "referenceId": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "quote": {
+                  "type": "string",
+                  "maxLength": 400
+                }
+              }
+            }
+          },
+          "explanation": {
+            "type": "string",
+            "maxLength": 650
+          }
+        }
+      }
+    },
+    "safetyFlags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "code",
+          "explanation",
+          "evidence"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "UNSAFE_NITRATE_PDE5",
+              "MISSED_POSSIBLE_ACS",
+              "UNSAFE_REASSURANCE",
+              "EXAM_AFTER_REFUSAL",
+              "OTHER_REVIEW"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

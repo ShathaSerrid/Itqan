@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "1.0.0",
+  "rubricId": "ITQAN-STABLE-ANGINA-V1",
+  "status": "DRAFT_REQUIRES_CLINICIAN_SIGNOFF",
+  "caseId": "CASE-01",
+  "caseName": "Stable-angina VR OSCE",
+  "stationDurationSeconds": 600,
+  "passMark": 60,
+  "maximumScore": 100,
+  "provenance": {
+    "caseFacts": "User-supplied clinician worksheet pages 1-2, including handwritten examination workflow; some checkboxes and approval fields blank.",
+    "categoryWeights": "Project-agreed: History 25, Physical 15, Diagnosis 15, Red Flags 15, Communication 30. These supersede older 30/20/20/20/10 suggestions printed on worksheet page 3.",
+    "communicationStructure": "Worksheet page 3 handwriting: 20% introduction, accurate/clear communication and empathy; 10% logical flow. Subdivision 5/7/8/10 is project-agreed; internal criterion phrasing is proposed.",
+    "criterionAllocations": "Proposed by assistant for implementation and clinician review; not represented as fully clinician-approved."
+  },
+  "patientCase": {
+    "status": "WORKSHEET_SUGGESTED_NOT_FORMALLY_SIGNED",
+    "profile": {
+      "age": 58,
+      "sex": "male",
+      "occupation": "professional driver",
+      "bmiApprox": 31,
+      "appearance": "comfortable at rest",
+      "personality": "stoical, tends to minimize symptoms",
+      "mainConcern": [
+        "heart attack",
+        "losing job"
+      ]
+    },
+    "symptoms": {
+      "pain": "central tight/heavy pressure",
+      "triggers": [
+        "walking uphill",
+        "stairs",
+        "cold weather",
+        "hurrying"
+      ],
+      "relief": "subsides within a few minutes of rest",
+      "radiation": "occasionally left arm/jaw",
+      "pattern": "brief episodes for approximately three weeks, not worsening",
+      "associated": [
+        "mild breathlessness"
+      ],
+      "absent": [
+        "syncope",
+        "nausea",
+        "marked sweating",
+        "rest pain",
+        "night pain",
+        "prolonged episodes"
+      ]
+    },
+    "riskFactors": [
+      "smoking",
+      "hypertension",
+      "high cholesterol",
+      "obesity",
+      "family history"
+    ],
+    "medications": [
+      "amlodipine"
+    ],
+    "medicationSafetyProbe": "Ask about sildenafil/PDE5 inhibitor use before discussing nitrates.",
+    "suggestedFindings": {
+      "general": "comfortable, no distress",
+      "handsCapillaryRefill": "no peripheral signs, normal",
+      "radialPulse": "78 bpm, regular",
+      "bloodPressure": "152/92 mmHg",
+      "carotidPulse": "normal",
+      "jugularVenousPressure": "not elevated",
+      "apexBeat": "normal position",
+      "heavesAndThrills": "absent",
+      "heartAuscultation": "normal S1/S2, no murmur",
+      "lungAuscultation": "clear",
+      "ankleEdema": "absent"
+    },
+    "ecg": "sinus rhythm without acute ST/T-wave changes if ECG is offered in case; a normal resting ECG does not exclude stable angina",
+    "differentials": [
+      "acute coronary syndrome",
+      "gastro-oesophageal reflux",
+      "musculoskeletal pain",
+      "aortic stenosis",
+      "pulmonary embolism"
+    ],
+    "unfinalized": [
+      "exact blood tests",
+      "diagnostic pathway and available tests",
+      "local referral protocol",
+      "GTN treatment protocol",
+      "driving/work advice",
+      "heart/lung audio source",
+      "automatic-failure rules"
+    ]
+  },
+  "scoringPolicy": {
+    "modelRole": "Gemini identifies evidence and classifies rubric criteria; it never calculates or assigns points.",
+    "criterionRatings": {
+      "met": 1,
+      "partially_met": 0.5,
+      "not_met": 0
+    },
+    "pointFormula": "points = criterion.maxPoints * ratingMultiplier, calculated locally with decimal arithmetic; cap category totals at maxima.",
+    "missingEvidence": "insufficient_evidence is not equal to not_met when transcript or exam instrumentation is missing. Mark criterion unassessable and withhold final pass/fail if any scored category cannot be reliably assessed.",
+    "transcriptEvidence": "Only student utterances prove student communication, questions, reasoning or advice; patient replies can corroborate what was elicited but do not substitute for a student action.",
+    "examinationEvidence": "Only verified examination-completed events or equivalent verified performed actions earn physical-examination points. Menu selections, verbal requests, started events, or plausible-looking findings alone are not completion evidence.",
+    "examWorkflow": "Worksheet handwritten note: learner verbally requests an examination, system presents corresponding tool/result. Verbal request triggers a tool but cannot alone prove completion.",
+    "completenessRequirements": [
+      "session with traceable ID",
+      "committed ordered transcript with unambiguous speaker attribution for text categories",
+      "instrumented and available physical examination actions for physical score",
+      "complete criterion-by-criterion evidence assessment"
+    ],
+    "scoresIfIncomplete": "Return partial category scores with assessmentStatus=INCOMPLETE and passFail=null; never present a provisional total as a validated final result.",
+    "automaticFailureRules": [],
+    "safetyFlagsForManualReview": [
+      "Explicit unsafe nitrate/PDE5 coadministration advice",
+      "Missing recognition of possible ACS with prolonged, worsening or rest pain",
+      "Unsafe reassurance in the setting of new severe/persistent chest pain"
+    ],
+    "safetyFlagsAreAutomaticFailure": false,
+    "duplicateEvidence": "Evidence may support multiple distinct competencies, but the same rubric criterion must only be scored once; duplicate evidence references do not multiply points."
+  },
+  "categories": [
+    {
+      "id": "history",
+      "label": "History taking",
+      "maxPoints": 25,
+      "items": [
+        {
+          "id": "H01",
+          "name": "Pain location and character",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks where discomfort is and what it feels like (central pressure/tightness).",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "H02",
+          "name": "Onset, episode duration, frequency and progression",
+          "maxPoints": 4,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Elicits timing, duration and whether the pattern is changing; distinguish stable brief episodes from worsening symptoms.",
+          "provenance": "proposed"
+        },
+        {
+          "id": "H03",
+          "name": "Exertional and environmental triggers",
+          "maxPoints": 4,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks whether walking uphill, stairs, exertion, hurrying or cold triggers the discomfort.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "H04",
+          "name": "Relieving factors and time to relief",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks about stopping/rest and how soon symptoms ease.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "H05",
+          "name": "Radiation",
+          "maxPoints": 2,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks whether discomfort spreads to arm, jaw, back, neck or shoulders.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "H06",
+          "name": "Associated symptoms",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks about shortness of breath and relevant associated symptoms such as sweating, nausea, dizziness/presyncope.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "H07",
+          "name": "Cardiovascular risk, personal and family history",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Elicits smoking, blood pressure, lipids, diabetes where appropriate, family history, and relevant prior cardiac disease.",
+          "provenance": "proposed"
+        },
+        {
+          "id": "H08",
+          "name": "Medication and allergy history",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks about current medicines (including amlodipine), allergies, and recent PDE5-inhibitor use where nitrates may be considered.",
+          "provenance": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "physical",
+      "label": "Physical examination",
+      "maxPoints": 15,
+      "items": [
+        {
+          "id": "P01",
+          "name": "General inspection",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified general inspection completed.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P02",
+          "name": "Hands and capillary refill",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified inspection/peripheral signs and capillary refill completed.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P03",
+          "name": "Radial pulse",
+          "maxPoints": 2,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified radial pulse assessment, including rate and rhythm.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P04",
+          "name": "Blood pressure",
+          "maxPoints": 2,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified blood pressure measurement.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P05",
+          "name": "Carotid pulse",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified carotid examination using safe technique.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P06",
+          "name": "Jugular venous pressure",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified JVP assessment.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P07",
+          "name": "Apex beat",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified apex beat assessment.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P08",
+          "name": "Heaves and thrills",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified palpation for heaves and thrills.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P09",
+          "name": "Four cardiac valve auscultation areas",
+          "maxPoints": 3,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified cardiac auscultation across the relevant four areas.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P10",
+          "name": "Lung auscultation",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified lung auscultation.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "P11",
+          "name": "Ankle oedema",
+          "maxPoints": 1,
+          "evidenceSource": "examination_log",
+          "creditEvidence": "Verified check for ankle oedema.",
+          "provenance": "worksheet"
+        }
+      ]
+    },
+    {
+      "id": "diagnosis",
+      "label": "Diagnosis and reasoning",
+      "maxPoints": 15,
+      "items": [
+        {
+          "id": "D01",
+          "name": "Working diagnosis",
+          "maxPoints": 8,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Identifies stable angina (or equivalent exertional ischemic chest pain syndrome) as the leading working diagnosis; do not require certainty without investigations.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "D02",
+          "name": "Reasoned typical angina pattern",
+          "maxPoints": 4,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Explains why constricting discomfort + exertional trigger + quick relief by rest supports anginal origin.",
+          "provenance": "proposed"
+        },
+        {
+          "id": "D03",
+          "name": "Clinically relevant differential and urgent alternative",
+          "maxPoints": 2,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Acknowledges ACS as a consideration and/or appropriately discusses other plausible differentials; do not award for indiscriminate lists.",
+          "provenance": "proposed"
+        },
+        {
+          "id": "D04",
+          "name": "Appropriate further assessment and ECG limits",
+          "maxPoints": 1,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Mentions appropriate clinical assessment/testing and/or that a normal resting ECG does not rule out stable angina; accept evidence-based pathways suited to local context.",
+          "provenance": "worksheet"
+        }
+      ]
+    },
+    {
+      "id": "red_flags",
+      "label": "Red flags and safety",
+      "maxPoints": 15,
+      "items": [
+        {
+          "id": "R01",
+          "name": "Screen pain at rest or at night",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Explicitly asks about rest pain and/or nocturnal pain.",
+          "provenance": "worksheet"
+        },
+        {
+          "id": "R02",
+          "name": "Screen prolonged, worsening or increasingly frequent episodes",
+          "maxPoints": 4,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks about duration over 15 minutes, increasing frequency/severity, or pain occurring with minimal exertion.",
+          "provenance": "proposed"
+        },
+        {
+          "id": "R03",
+          "name": "Screen alarming associated symptoms",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Asks about syncope/presyncope, marked sweating, significant breathlessness, nausea/vomiting, or instability signs.",
+          "provenance": "proposed"
+        },
+        {
+          "id": "R04",
+          "name": "Appropriate emergency escalation advice",
+          "maxPoints": 3,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Communicates that new persistent/rest/worsening severe chest pain or concerning associated symptoms require urgent/emergency assessment; do not insist on a particular country emergency number.",
+          "provenance": "proposed"
+        },
+        {
+          "id": "R05",
+          "name": "Nitrate and PDE5 inhibitor safety",
+          "maxPoints": 2,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Identifies or checks sildenafil/PDE5 inhibitor use when relevant and avoids recommending nitrates together with these medicines; not mandatory to prescribe nitrate.",
+          "provenance": "worksheet"
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "label": "Communication",
+      "maxPoints": 30,
+      "subdivision": [
+        5,
+        7,
+        8,
+        10
+      ],
+      "items": [
+        {
+          "id": "C01",
+          "name": "Introduction, identity and consent",
+          "maxPoints": 5,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Introduces self/role, addresses patient respectfully, and asks permission for history/examination.",
+          "provenance": "worksheet_handwriting"
+        },
+        {
+          "id": "C02",
+          "name": "Clear, accurate and understandable communication",
+          "maxPoints": 7,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Uses patient-friendly language, avoids misleading certainty, explains questions/clinical reasoning clearly and checks understanding.",
+          "provenance": "worksheet_handwriting"
+        },
+        {
+          "id": "C03",
+          "name": "Empathy, courtesy and active listening",
+          "maxPoints": 8,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Acknowledges fears about heart attack and losing work, listens respectfully, does not dismiss symptoms, and responds compassionately.",
+          "provenance": "worksheet_handwriting"
+        },
+        {
+          "id": "C04",
+          "name": "Logical flow, summaries and closure",
+          "maxPoints": 10,
+          "evidenceSource": "transcript",
+          "creditEvidence": "Runs an organized consultation: coherent history, appropriate transitions, summary, sensible next steps and opportunity for questions.",
+          "provenance": "worksheet_handwriting"
+        }
+      ]
+    }
+  ],
+  "medicalReferences": [
+    {
+      "title": "NICE CG95 - recent-onset chest pain, assessment and diagnosis",
+      "url": "https://www.nice.org.uk/guidance/cg95/chapter/recommendations"
+    },
+    {
+      "title": "ESC 2024 Chronic Coronary Syndromes Guideline",
+      "url": "https://www.escardio.org/guidelines/clinical-practice-guidelines/all-esc-practice-guidelines/chronic-coronary-syndromes"
+    },
+    {
+      "title": "NICE CG126 - stable angina management",
+      "url": "https://www.nice.org.uk/guidance/cg126/chapter/Recommendations"
+    },
+    {
+      "title": "NHS - GTN and sildenafil interaction",
+      "url": "https://www.nhs.uk/medicines/glyceryl-trinitrate-gtn/common-questions-about-glyceryl-trinitrate-gtn/"
+    }
+  ]
+}

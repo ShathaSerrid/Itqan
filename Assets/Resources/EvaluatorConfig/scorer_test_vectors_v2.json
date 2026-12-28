@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "2.0.0",
+  "rubricId": "ITQAN-STABLE-ANGINA-V2",
+  "editorOnlySyntheticData": true,
+  "vectors": [
+    {
+      "name": "all_met",
+      "reason": "Every criterion is fully met.",
+      "defaultRating": "met",
+      "ratings": {},
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 25, "physical": 15, "diagnosis": 15, "red_flags": 15, "communication": 30 },
+        "totalScore": 100,
+        "passFail": "PASS"
+      }
+    },
+    {
+      "name": "all_not_met",
+      "reason": "Every assessable criterion receives zero.",
+      "defaultRating": "not_met",
+      "ratings": {},
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 0, "physical": 0, "diagnosis": 0, "red_flags": 0, "communication": 0 },
+        "totalScore": 0,
+        "passFail": "FAIL"
+      }
+    },
+    {
+      "name": "pass_exactly_60",
+      "reason": "The approved pass threshold is inclusive: exactly 60/100 passes when the assessment is complete.",
+      "defaultRating": "not_met",
+      "ratings": {
+        "H01": "met", "H02": "met", "H03": "met", "H04": "met", "H05": "met", "H06": "met", "H07": "met", "H08": "met",
+        "D01": "met", "D02": "met", "D03": "met", "D04": "met",
+        "R01": "met", "R02": "met", "R03": "met", "R04": "met", "R05": "met",
+        "C01": "met"
+      },
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 25, "physical": 0, "diagnosis": 15, "red_flags": 15, "communication": 5 },
+        "totalScore": 60,
+        "passFail": "PASS"
+      }
+    },
+    {
+      "name": "fail_below_60",
+      "reason": "A complete assessment below the approved 60/100 threshold fails.",
+      "defaultRating": "not_met",
+      "ratings": {
+        "H01": "met", "H02": "met", "H03": "met", "H04": "met", "H05": "met", "H06": "met", "H07": "met", "H08": "met",
+        "D01": "met", "D02": "met", "D03": "met", "D04": "met",
+        "R01": "met", "R02": "met", "R03": "met", "R04": "met", "R05": "met",
+        "C01": "partially_met"
+      },
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 25, "physical": 0, "diagnosis": 15, "red_flags": 15, "communication": 2.5 },
+        "totalScore": 57.5,
+        "passFail": "FAIL"
+      }
+    },
+    {
+      "name": "correct_diagnosis_poor_communication",
+      "reason": "Correct clinical work cannot substitute for communication failures.",
+      "defaultRating": "met",
+      "ratings": { "C01": "not_met", "C02": "not_met", "C03": "not_met", "C04": "not_met", "C05": "not_met", "C06": "not_met" },
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 25, "physical": 15, "diagnosis": 15, "red_flags": 15, "communication": 0 },
+        "totalScore": 70,
+        "passFail": "PASS"
+      }
+    },
+    {
+      "name": "wrong_diagnosis_good_communication",
+      "reason": "Excellent communication cannot substitute for diagnosis and reasoning.",
+      "defaultRating": "met",
+      "ratings": { "D01": "not_met", "D02": "not_met", "D03": "not_met", "D04": "not_met" },
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 25, "physical": 15, "diagnosis": 0, "red_flags": 15, "communication": 30 },
+        "totalScore": 85,
+        "passFail": "PASS"
+      }
+    },
+    {
+      "name": "exam_unavailable",
+      "reason": "Unavailable physical-examination functionality is unassessable, not zero.",
+      "defaultRating": "met",
+      "ratings": {
+        "P01": "insufficient_evidence", "P02": "insufficient_evidence", "P03": "insufficient_evidence", "P04": "insufficient_evidence",
+        "P05": "insufficient_evidence", "P06": "insufficient_evidence", "P07": "insufficient_evidence", "P08": "insufficient_evidence",
+        "P09": "insufficient_evidence", "P10": "insufficient_evidence", "P11": "insufficient_evidence"
+      },
+      "expected": {
+        "assessmentStatus": "INCOMPLETE",
+        "categoryScores": { "history": 25, "physical": 0, "diagnosis": 15, "red_flags": 15, "communication": 30 },
+        "totalScore": null,
+        "passFail": null
+      }
+    },
+    {
+      "name": "partial_communication",
+      "reason": "Each communication criterion receives exactly half its weight.",
+      "defaultRating": "met",
+      "ratings": { "C01": "partially_met", "C02": "partially_met", "C03": "partially_met", "C04": "partially_met", "C05": "partially_met", "C06": "partially_met" },
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 25, "physical": 15, "diagnosis": 15, "red_flags": 15, "communication": 15 },
+        "totalScore": 85,
+        "passFail": "PASS"
+      }
+    },
+    {
+      "name": "missed_red_flags",
+      "reason": "Red-flag omissions score only their category and do not activate an unapproved automatic failure.",
+      "defaultRating": "met",
+      "ratings": { "R01": "not_met", "R02": "not_met", "R03": "not_met", "R04": "not_met", "R05": "not_met" },
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 25, "physical": 15, "diagnosis": 15, "red_flags": 0, "communication": 30 },
+        "totalScore": 85,
+        "passFail": "PASS"
+      }
+    },
+    {
+      "name": "poor_overall",
+      "reason": "Poor but assessable performance receives deterministic zero without an automatic-failure rule.",
+      "defaultRating": "not_met",
+      "ratings": {},
+      "expected": {
+        "assessmentStatus": "VALIDATED",
+        "categoryScores": { "history": 0, "physical": 0, "diagnosis": 0, "red_flags": 0, "communication": 0 },
+        "totalScore": 0,
+        "passFail": "FAIL"
+      }
+    }
+  ]
+}

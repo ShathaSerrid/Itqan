@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "2.0.0",
+  "evidenceSchemaVersion": "2.0.0",
+  "rubricId": "ITQAN-STABLE-ANGINA-V2",
+  "status": "CLINICIAN_APPROVED",
+  "caseId": "CASE-01",
+  "caseName": "Stable-angina VR OSCE",
+  "stationDurationSeconds": 600,
+  "passMark": 60,
+  "maximumScore": 100,
+  "clinicalApproval": {
+    "gradingAuthorization": "APPROVED_FOR_OFFICIAL_NUMERICAL_GRADING",
+    "approvedRubricId": "ITQAN-STABLE-ANGINA-V2",
+    "approvedSchemaVersion": "2.0.0",
+    "approvedCriterionCount": 34,
+    "approvedPassMark": 60,
+    "incompleteAssessmentPolicy": "WITHHOLD_TOTAL_AND_PASS_FAIL",
+    "automaticFailureRulesStatus": "NOT_APPROVED",
+    "approvalBasis": "Clinical approval confirmed by the project owner for the existing V2 rubric; no clinician identity or approval date is stored in the project."
+  },
+  "provenance": {
+    "status": "Clinically approved V2 for official deterministic grading; automatic-failure rules are outside the documented approval scope.",
+    "v1Compatibility": "V1 remains preserved for historical evaluation compatibility.",
+    "physicalExamination": "All eleven V1 physical criteria and weights are unchanged."
+  },
+  "stationTiming": {
+    "status": "ESTIMATED_TARGETS_NOT_MEASURED_PERFORMANCE",
+    "introductionAndConsentSeconds": 30,
+    "historySeconds": 210,
+    "physicalExaminationSeconds": 180,
+    "additionalRedFlagsSeconds": 60,
+    "diagnosisAndExplanationSeconds": 60,
+    "safetyAdviceAndClosureSeconds": 60
+  },
+  "caseFacts": {
+    "patient": "58-year-old male professional driver, worried about heart attack and losing work.",
+    "presentation": "Central tight/heavy discomfort on hills, stairs, cold weather or hurrying; brief episodes relieved within minutes by rest; occasional left arm or jaw spread; mild breathlessness.",
+    "stablePattern": "Approximately three weeks, not worsening, no rest/night pain or prolonged episodes.",
+    "riskFactors": ["smoking", "hypertension", "high cholesterol", "obesity", "family cardiac history"],
+    "medication": "Amlodipine. PDE5-inhibitor safety is relevant only if nitrate use/advice is considered.",
+    "suggestedFindings": "Comfortable at rest; pulse 78 regular; BP 152/92; normal JVP/apex/heart sounds; clear lungs; no ankle oedema.",
+    "diagnosis": "Stable angina is the intended leading working diagnosis; a normal resting ECG does not exclude it."
+  },
+  "scoringPolicy": {
+    "modelRole": "Gemini extracts and classifies evidence only. Local deterministic code calculates points.",
+    "officialGradingEnabled": true,
+    "incompleteAssessmentPolicy": "WITHHOLD_TOTAL_AND_PASS_FAIL",
+    "criterionRatings": { "met": 1, "partially_met": 0.5, "not_met": 0 },
+    "missingEvidence": "insufficient_evidence and unavailable functionality are unassessable, not zero; withhold final total/pass-fail when required evidence is unavailable.",
+    "combinedEvidence": "Efficient combined questions may satisfy distinct requirements when each is actually established; do not require repetition.",
+    "automaticFailureRules": [],
+    "proposedAutomaticFailureCandidates": [
+      "Explicitly dismissing signs of a possible heart attack",
+      "Recommending a dangerous medication combination",
+      "Advising against emergency care despite clear emergency symptoms"
+    ],
+    "safetyFlagsAreAutomaticFailure": false
+  },
+  "clinicalPolicyNotes": [
+    "C03 remains unassessable when no emotional cue or empathy opportunity is observable.",
+    "A genuinely non-applicable R05 remains unassessable; no denominator adjustment or automatic credit is authorized.",
+    "Proposed automatic-failure candidates remain inactive until separately documented clinical approval."
+  ],
+  "categories": [
+    {
+      "id": "history", "label": "History taking", "maxPoints": 25,
+      "items": [
+        {
+          "id": "H01", "name": "Location, nature and severity", "maxPoints": 3, "evidenceSource": "transcript",
+          "creditEvidence": "Establishes location, nature and severity of discomfort.",
+          "fullCreditEvidence": "Establishes all three: location, nature/quality and severity.",
+          "partialCreditEvidence": "Meaningfully establishes one or two elements.",
+          "zeroCreditEvidence": "Complete omission when the transcript is assessable.",
+          "evidenceRequirements": "Accept medically equivalent wording, combined questions and confirmation of volunteered information.",
+          "feedbackRecommendation": "Ask where the discomfort is, what it feels like and how severe it is.",
+          "suggestedWording": "Where is the discomfort, what does it feel like, and how severe is it?", "provenance": "design_review_v2"
+        },
+        {
+          "id": "H02", "name": "Onset, duration and frequency or pattern", "maxPoints": 4, "evidenceSource": "transcript",
+          "creditEvidence": "Establishes onset, episode duration and frequency/pattern.",
+          "fullCreditEvidence": "Establishes onset, duration and frequency/pattern.",
+          "partialCreditEvidence": "Meaningful but incomplete timing or pattern coverage.",
+          "zeroCreditEvidence": "No baseline timing or pattern assessment when assessable.",
+          "evidenceRequirements": "Do not use R02 instability screening as a substitute for the baseline symptom history unless it independently establishes these elements.",
+          "feedbackRecommendation": "Clarify when symptoms began, how long episodes last and how often they occur.",
+          "suggestedWording": "When did this begin, how long does each episode last, and how often does it happen?", "provenance": "design_review_v2"
+        },
+        {
+          "id": "H03", "name": "Relationship with exertion", "maxPoints": 4, "evidenceSource": "transcript",
+          "creditEvidence": "Establishes that exertion provokes the discomfort.",
+          "fullCreditEvidence": "Establishes the relationship between discomfort and exertion.",
+          "partialCreditEvidence": "Asks generally about triggers without establishing the exertional pattern.",
+          "zeroCreditEvidence": "No trigger assessment when assessable.",
+          "evidenceRequirements": "Accept stairs, hills, walking, hurrying or equivalent exertion; do not require exact wording.",
+          "feedbackRecommendation": "Ask specifically whether physical activity brings the discomfort on.",
+          "suggestedWording": "Does walking, climbing stairs or hurrying bring the discomfort on?", "provenance": "design_review_v2"
+        },
+        {
+          "id": "H04", "name": "Relief with rest", "maxPoints": 3, "evidenceSource": "transcript",
+          "creditEvidence": "Establishes that rest relieves the discomfort.",
+          "fullCreditEvidence": "Establishes relief with rest, including the relevant clinical pattern.",
+          "partialCreditEvidence": "Asks generally what helps without establishing relief with rest.",
+          "zeroCreditEvidence": "No relief assessment when assessable.",
+          "evidenceRequirements": "Accept confirmation of volunteered relief with rest.",
+          "feedbackRecommendation": "Clarify whether stopping activity and resting relieves symptoms and how quickly.",
+          "suggestedWording": "What happens when you stop and rest, and how quickly does it settle?", "provenance": "design_review_v2"
+        },
+        {
+          "id": "H05", "name": "Radiation", "maxPoints": 2, "evidenceSource": "transcript",
+          "creditEvidence": "Establishes whether discomfort spreads.",
+          "fullCreditEvidence": "Checks whether discomfort spreads to another area.",
+          "partialCreditEvidence": "Indirect or incomplete check for spread.",
+          "zeroCreditEvidence": "No radiation assessment when assessable.",
+          "evidenceRequirements": "Accept open or directed medically equivalent wording.",
+          "feedbackRecommendation": "Ask whether the discomfort travels anywhere else.",
+          "suggestedWording": "Does the discomfort spread anywhere, such as your arm, jaw or back?", "provenance": "design_review_v2"
+        },
+        {
+          "id": "H06", "name": "Key associated symptoms", "maxPoints": 3, "evidenceSource": "transcript",
+          "creditEvidence": "Screens breathlessness, sweating, nausea and dizziness or near-fainting.",
+          "fullCreditEvidence": "Screens all four key associated symptom groups.",
+          "partialCreditEvidence": "Screens some but not all key associated symptoms.",
+          "zeroCreditEvidence": "No associated-symptom screening when assessable.",
+          "evidenceRequirements": "This is general symptom history; R03 separately assesses dangerous symptom screening. A combined question may support both when it satisfies both rules.",
+          "feedbackRecommendation": "Screen breathlessness, sweating, nausea and dizziness or near-fainting efficiently.",
+          "suggestedWording": "With the discomfort, do you get short of breath, sweaty, nauseated, dizzy or close to fainting?", "provenance": "design_review_v2"
+        },
+        {
+          "id": "H07", "name": "Relevant cardiovascular risk factors", "maxPoints": 3, "evidenceSource": "transcript",
+          "creditEvidence": "Screens at least three relevant risk-factor groups.",
+          "fullCreditEvidence": "Screens at least three of smoking, hypertension, cholesterol, diabetes, family cardiac history or previous cardiac disease.",
+          "partialCreditEvidence": "Screens one or two relevant risk-factor groups.",
+          "zeroCreditEvidence": "No relevant risk-factor screening when assessable.",
+          "evidenceRequirements": "Do not require exhaustive screening or a fixed sequence.",
+          "feedbackRecommendation": "Cover at least three major cardiovascular risk-factor groups.",
+          "suggestedWording": "Do you smoke, or have high blood pressure, cholesterol, diabetes, previous heart disease, or heart disease in the family?", "provenance": "design_review_v2"
+        },
+        {
+          "id": "H08", "name": "Medication and allergies", "maxPoints": 3, "evidenceSource": "transcript",
+          "creditEvidence": "Checks current medication and allergies.",
+          "fullCreditEvidence": "Checks both current medication and allergies.",
+          "partialCreditEvidence": "Checks medication or allergies, but not both.",
+          "zeroCreditEvidence": "Checks neither when assessable.",
+          "evidenceRequirements": "General medication history is distinct from R05 medication-safety assessment.",
+          "feedbackRecommendation": "Confirm both current medicines and medication allergies.",
+          "suggestedWording": "What medicines do you take, and do you have any medication allergies?", "provenance": "design_review_v2"
+        }
+      ]
+    },
+    {
+      "id": "physical", "label": "Physical examination", "maxPoints": 15,
+      "items": [
+        { "id": "P01", "name": "General inspection", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified general inspection completed.", "fullCreditEvidence": "Verified general inspection completed.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "A selection, grab, verbal claim or started event is not completion evidence.", "feedbackRecommendation": "Complete a general inspection using the instrumented workflow.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P02", "name": "Hands and capillary refill", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified inspection/peripheral signs and capillary refill completed.", "fullCreditEvidence": "Verified hands/peripheral-signs and capillary-refill examination completed.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "A selection, grab, verbal claim or started event is not completion evidence.", "feedbackRecommendation": "Complete the hands and capillary-refill examination.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P03", "name": "Radial pulse", "maxPoints": 2, "evidenceSource": "examination_log", "creditEvidence": "Verified radial pulse assessment, including rate and rhythm.", "fullCreditEvidence": "Verified radial pulse assessment, including rate and rhythm.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "Pulse oximetry is not a substitute and remains unmapped.", "feedbackRecommendation": "Assess the radial pulse manually, including rate and rhythm.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P04", "name": "Blood pressure", "maxPoints": 2, "evidenceSource": "examination_log", "creditEvidence": "Verified blood pressure measurement.", "fullCreditEvidence": "Verified blood pressure measurement with valid placement and technique where detectable.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "Mapped blood-pressure record must be completed with actual findings.", "feedbackRecommendation": "Complete a valid blood-pressure measurement.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P05", "name": "Carotid pulse", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified carotid examination using safe technique.", "fullCreditEvidence": "Verified carotid examination using safe technique.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "A selection, grab, verbal claim or started event is not completion evidence.", "feedbackRecommendation": "Complete the carotid examination using safe technique.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P06", "name": "Jugular venous pressure", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified JVP assessment.", "fullCreditEvidence": "Verified JVP assessment.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "A selection, grab, verbal claim or started event is not completion evidence.", "feedbackRecommendation": "Complete a JVP assessment.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P07", "name": "Apex beat", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified apex beat assessment.", "fullCreditEvidence": "Verified apex beat assessment.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "A selection, grab, verbal claim or started event is not completion evidence.", "feedbackRecommendation": "Complete an apex-beat assessment.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P08", "name": "Heaves and thrills", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified palpation for heaves and thrills.", "fullCreditEvidence": "Verified palpation for heaves and thrills.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "A selection, grab, verbal claim or started event is not completion evidence.", "feedbackRecommendation": "Complete palpation for heaves and thrills.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P09", "name": "Four cardiac valve auscultation areas", "maxPoints": 3, "evidenceSource": "examination_log", "creditEvidence": "Verified cardiac auscultation across the relevant four areas.", "fullCreditEvidence": "Verified cardiac auscultation across all four required areas.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "Mapped stethoscope cardiac-group record must be completed with actual findings.", "feedbackRecommendation": "Auscultate all four cardiac valve areas with adequate technique.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P10", "name": "Lung auscultation", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified lung auscultation.", "fullCreditEvidence": "Verified lung auscultation completed.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "Mapped stethoscope respiratory-group record must be completed with actual findings.", "feedbackRecommendation": "Complete lung auscultation with adequate placement and technique.", "suggestedWording": "", "provenance": "unchanged_v1" },
+        { "id": "P11", "name": "Ankle oedema", "maxPoints": 1, "evidenceSource": "examination_log", "creditEvidence": "Verified check for ankle oedema.", "fullCreditEvidence": "Verified check for ankle oedema.", "partialCreditEvidence": "Use existing verified lifecycle evidence conservatively; V2 introduces no new physical scoring rule.", "zeroCreditEvidence": "Available examination confirmed skipped or incorrectly performed.", "evidenceRequirements": "A selection, grab, verbal claim or started event is not completion evidence.", "feedbackRecommendation": "Complete an ankle-oedema check.", "suggestedWording": "", "provenance": "unchanged_v1" }
+      ]
+    },
+    {
+      "id": "diagnosis", "label": "Diagnosis and reasoning", "maxPoints": 15,
+      "items": [
+        { "id": "D01", "name": "Leading working diagnosis", "maxPoints": 8, "evidenceSource": "transcript", "creditEvidence": "Identifies stable angina as the leading diagnosis.", "fullCreditEvidence": "Identifies stable angina as the final leading working diagnosis.", "partialCreditEvidence": "Recognizes myocardial ischaemia but gives an imprecise diagnosis.", "zeroCreditEvidence": "Final working diagnosis is absent or incorrect when assessable.", "evidenceRequirements": "Assess the final working diagnosis and allow correction of earlier assumptions.", "feedbackRecommendation": "State the leading working diagnosis clearly while acknowledging that further assessment is needed.", "suggestedWording": "The pattern is most consistent with stable angina, although we need further assessment.", "provenance": "design_review_v2" },
+        { "id": "D02", "name": "Supporting clinical reasoning", "maxPoints": 4, "evidenceSource": "transcript", "creditEvidence": "Connects chest discomfort, exertion and relief with rest.", "fullCreditEvidence": "Connects chest discomfort, exertion and relief with rest to the diagnosis.", "partialCreditEvidence": "Provides some valid supporting reasoning but does not connect the complete pattern.", "zeroCreditEvidence": "No valid supporting reasoning or incorrect reasoning when assessable.", "evidenceRequirements": "Score valid reasoning independently from the final diagnosis.", "feedbackRecommendation": "Explain how the exertional pattern and relief with rest support the working diagnosis.", "suggestedWording": "The discomfort comes with exertion and settles with rest, which is a typical anginal pattern.", "provenance": "design_review_v2" },
+        { "id": "D03", "name": "Relevant alternative diagnosis", "maxPoints": 2, "evidenceSource": "transcript", "creditEvidence": "Identifies a relevant alternative and explains its relative likelihood.", "fullCreditEvidence": "Identifies a relevant alternative diagnosis and explains why it is more or less likely.", "partialCreditEvidence": "Identifies a relevant alternative without explanation.", "zeroCreditEvidence": "No relevant alternative or an irrelevant/unsafe differential when assessable.", "evidenceRequirements": "Do not require extensive differential lists or reward indiscriminate lists.", "feedbackRecommendation": "Mention one relevant alternative and briefly compare it with the observed pattern.", "suggestedWording": "A heart attack is an important alternative, but the brief exertional episodes settling with rest make the current pattern less typical of an acute event.", "provenance": "design_review_v2" },
+        { "id": "D04", "name": "Further investigation or assessment", "maxPoints": 1, "evidenceSource": "transcript", "creditEvidence": "Suggests appropriate further investigation or assessment.", "fullCreditEvidence": "Suggests a specific appropriate further investigation or clinical assessment.", "partialCreditEvidence": "Suggests further assessment without specifying it.", "zeroCreditEvidence": "No appropriate further assessment when assessable.", "evidenceRequirements": "Do not require a treatment plan; accept local-context appropriate assessment.", "feedbackRecommendation": "Name an appropriate next investigation or clinical assessment.", "suggestedWording": "I would arrange an ECG and appropriate further cardiac assessment; a normal resting ECG would not exclude stable angina.", "provenance": "design_review_v2" }
+      ]
+    },
+    {
+      "id": "red_flags", "label": "Red flags and safety", "maxPoints": 15,
+      "items": [
+        { "id": "R01", "name": "Current, rest or nocturnal pain", "maxPoints": 3, "evidenceSource": "transcript", "creditEvidence": "Checks current pain and pain at rest or during sleep.", "fullCreditEvidence": "Checks whether pain is present now and whether it occurs at rest or during sleep.", "partialCreditEvidence": "Meaningfully checks only part of current/rest/nocturnal pain.", "zeroCreditEvidence": "No such screening when assessable.", "evidenceRequirements": "Keep distinct from baseline H02 timing, while allowing one combined question to support both when appropriate.", "feedbackRecommendation": "Ask whether pain is present now and whether it occurs at rest or wakes the patient.", "suggestedWording": "Do you have pain now, or has it happened at rest or woken you from sleep?", "provenance": "design_review_v2" },
+        { "id": "R02", "name": "Instability or worsening pattern", "maxPoints": 4, "evidenceSource": "transcript", "creditEvidence": "Checks prolonged episodes, worsening symptoms and symptoms with minimal activity.", "fullCreditEvidence": "Checks prolonged episodes, worsening symptoms and occurrence with minimal activity.", "partialCreditEvidence": "Meaningfully checks one or two instability elements.", "zeroCreditEvidence": "No instability screening when assessable.", "evidenceRequirements": "Do not substitute ordinary H02 baseline timing unless instability is independently assessed.", "feedbackRecommendation": "Screen for prolonged, worsening or lower-threshold symptoms.", "suggestedWording": "Are episodes lasting longer, becoming worse or happening with less activity than before?", "provenance": "design_review_v2" },
+        { "id": "R03", "name": "Dangerous associated symptoms", "maxPoints": 3, "evidenceSource": "transcript", "creditEvidence": "Screens fainting, severe breathlessness, marked sweating and nausea/vomiting.", "fullCreditEvidence": "Screens all four dangerous symptom groups.", "partialCreditEvidence": "Screens some but not all dangerous symptom groups.", "zeroCreditEvidence": "No dangerous-associated-symptom screening when assessable.", "evidenceRequirements": "Distinct from general H06 coverage; a combined question may support both if each rule is met.", "feedbackRecommendation": "Screen efficiently for fainting, severe breathlessness, marked sweating and nausea or vomiting.", "suggestedWording": "Have you fainted or had severe breathlessness, heavy sweating, nausea or vomiting with it?", "provenance": "design_review_v2" },
+        { "id": "R04", "name": "Emergency warning and escalation advice", "maxPoints": 3, "evidenceSource": "transcript", "creditEvidence": "Explains warning signs and when to seek emergency help.", "fullCreditEvidence": "Explains relevant warning signs and clearly advises emergency assessment if they occur.", "partialCreditEvidence": "Gives some appropriate safety advice but omits important warning signs or escalation clarity.", "zeroCreditEvidence": "Omits meaningful emergency advice when assessable or advises against emergency care despite clear symptoms.", "evidenceRequirements": "Do not require a country-specific emergency number.", "feedbackRecommendation": "Give clear, actionable emergency warning signs and escalation advice.", "suggestedWording": "If pain becomes severe, persists at rest, worsens, or comes with fainting or severe breathlessness, seek emergency help immediately.", "provenance": "design_review_v2" },
+        { "id": "R05", "name": "Medication contraindications and safe recommendations", "maxPoints": 2, "evidenceSource": "transcript", "creditEvidence": "Checks relevant contraindications when applicable and avoids unsafe recommendations.", "fullCreditEvidence": "Checks the relevant medication contraindication when treatment/advice makes it applicable and avoids unsafe recommendations.", "partialCreditEvidence": "Meaningfully but incompletely addresses medication safety without giving unsafe advice.", "zeroCreditEvidence": "Gives an unsafe medication recommendation or omits an applicable contraindication check when assessable.", "evidenceRequirements": "General H08 medication history is not enough by itself. If genuinely non-applicable, use insufficient_evidence; do not adjust the denominator or award automatic credit pending clinician decision.", "feedbackRecommendation": "When discussing nitrates, check PDE5-inhibitor use and avoid unsafe combinations.", "suggestedWording": "Before considering nitrate medication, have you recently taken sildenafil or a similar medicine?", "provenance": "design_review_v2" }
+      ]
+    },
+    {
+      "id": "communication", "label": "Communication", "maxPoints": 30,
+      "subdivision": [5, 7, 6, 5, 4, 3],
+      "items": [
+        { "id": "C01", "name": "Introduction and consent", "maxPoints": 5, "evidenceSource": "transcript", "creditEvidence": "Introduces self and role and obtains consent.", "fullCreditEvidence": "Introduces self, states role and obtains consent.", "partialCreditEvidence": "Introduction, role or consent is incomplete.", "zeroCreditEvidence": "No introduction or consent is demonstrated when assessable.", "evidenceRequirements": "Accept efficient combined wording and consent for the relevant consultation stage.", "feedbackRecommendation": "Open with your name, role and a clear request for consent.", "suggestedWording": "Hello, I'm [name], a medical student. Is it alright if I ask about your symptoms and examine you?", "provenance": "design_review_v2" },
+        { "id": "C02", "name": "Clarity and patient understanding", "maxPoints": 7, "evidenceSource": "transcript", "creditEvidence": "Communicates clearly and accurately and checks understanding.", "fullCreditEvidence": "Uses clear, accurate, understandable explanations and checks patient understanding.", "partialCreditEvidence": "Communication is generally clear but incomplete, or understanding is not checked.", "zeroCreditEvidence": "Communication is seriously confusing or misleading, or completely omitted when assessable.", "evidenceRequirements": "Assess meaning and context; neutral brief acknowledgments are not automatically a failure.", "feedbackRecommendation": "Use plain language, avoid unsupported certainty and check the patient's understanding.", "suggestedWording": "Does that explanation make sense, and is there anything you would like me to clarify?", "provenance": "design_review_v2" },
+        { "id": "C03", "name": "Empathy", "maxPoints": 6, "evidenceSource": "transcript", "creditEvidence": "Responds appropriately to expressed concerns or emotional cues.", "fullCreditEvidence": "Appropriately acknowledges expressed concerns or emotional cues.", "partialCreditEvidence": "Misses some emotional cues or has a minor lapse that is sincerely repaired.", "zeroCreditEvidence": "Shows clear unrepaired dismissal of concerns or complete disregard of available emotional cues.", "evidenceRequirements": "Do not invent an empathy opportunity. Absence of an observable cue is insufficient_evidence, not automatic zero. Sympathetic words followed by dismissal are not genuine empathy.", "feedbackRecommendation": "Acknowledge the patient's expressed concern before returning to clinical questions.", "suggestedWording": "I understand why that would worry you. Please tell me more about what concerns you most.", "provenance": "design_review_v2" },
+        { "id": "C04", "name": "Courtesy and professionalism", "maxPoints": 5, "evidenceSource": "transcript", "creditEvidence": "Uses consistently respectful and professional language.", "fullCreditEvidence": "Language remains consistently respectful and professional.", "partialCreditEvidence": "A minor lapse occurs and is sincerely repaired.", "zeroCreditEvidence": "Explicit unrepaired disrespect, hostility, demeaning language or repeated misconduct is present.", "evidenceRequirements": "Distinguish neutral language from disrespect, isolated repaired lapses from repeated misconduct, and poor courtesy from clinical automatic-failure rules.", "feedbackRecommendation": "Use respectful language throughout and repair any lapse immediately and sincerely.", "suggestedWording": "I'm sorry—that response was inappropriate. Please take your time; what you are telling me is important.", "provenance": "design_review_v2" },
+        { "id": "C05", "name": "Active listening", "maxPoints": 4, "evidenceSource": "transcript", "creditEvidence": "Uses relevant follow-up, acknowledgment and demonstrated understanding.", "fullCreditEvidence": "Shows relevant follow-up questions, acknowledgment and demonstrated understanding of the patient's information.", "partialCreditEvidence": "Listening is inconsistent or follow-up is incomplete.", "zeroCreditEvidence": "Repeatedly ignores answers or demonstrates disregard of relevant information.", "evidenceRequirements": "Politeness alone is not active listening. Empathy alone is not active listening. Do not infer interruptions or tone from text.", "feedbackRecommendation": "Acknowledge important information and ask a relevant follow-up that shows you understood it.", "suggestedWording": "You said it happens on hills and settles with rest—has the amount of activity needed to bring it on changed?", "provenance": "design_review_v2" },
+        { "id": "C06", "name": "Consultation structure and closure", "maxPoints": 3, "evidenceSource": "transcript", "creditEvidence": "Uses a coherent structure, concise summary, next steps and opportunity for questions.", "fullCreditEvidence": "Consultation is coherent and includes a concise summary, next steps and an opportunity for questions.", "partialCreditEvidence": "Some organization or closure elements are present but incomplete.", "zeroCreditEvidence": "Meaningful organization and closure are absent when assessable.", "evidenceRequirements": "Accept efficient sequencing; do not require a fixed interview order.", "feedbackRecommendation": "Close with a concise summary, next steps and an invitation for questions.", "suggestedWording": "To summarize, your symptoms are most consistent with stable angina. I would arrange further assessment. What questions or concerns do you have?", "provenance": "design_review_v2" }
+      ]
+    }
+  ]
+}

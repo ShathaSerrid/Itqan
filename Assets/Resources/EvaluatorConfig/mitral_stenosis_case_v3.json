@@ -1,0 +1,208 @@
+{
+  "schemaVersion": "3.0.0",
+  "caseId": "CASE-02",
+  "selectionFraction": 0.25,
+  "executionFraction": 0.75,
+  "irrelevantDeductionPerProcedure": 1,
+  "maximumIrrelevantDeduction": 3,
+  "ecgFinding": "Atrial fibrillation with a ventricular rate of about 104 per minute. No acute ST elevation.",
+  "procedures": [
+    {
+      "criterionId": "P03",
+      "type": "radial_pulse",
+      "classification": "required",
+      "pointType": "radial_pulse",
+      "sites": []
+    },
+    {
+      "criterionId": "P04",
+      "type": "blood_pressure",
+      "classification": "required",
+      "pointType": "blood_pressure",
+      "sites": []
+    },
+    {
+      "criterionId": "P09",
+      "type": "cardiac_auscultation",
+      "classification": "required",
+      "pointType": "cardiac_auscultation_point",
+      "sites": [
+        "aortic_area",
+        "pulmonary_area",
+        "tricuspid_area",
+        "mitral_area"
+      ]
+    },
+    {
+      "criterionId": "P10",
+      "type": "respiratory_auscultation",
+      "classification": "required",
+      "pointType": "respiratory_auscultation_point",
+      "sites": [
+        "left_lung_field",
+        "right_lung_field"
+      ]
+    },
+    {
+      "criterionId": "ECG",
+      "type": "electrocardiogram",
+      "classification": "required",
+      "pointType": "electrocardiogram",
+      "sites": []
+    },
+    {
+      "type": "hands_and_capillary_refill",
+      "classification": "relevant_optional",
+      "pointType": "hands_and_capillary_refill",
+      "sites": []
+    },
+    {
+      "type": "pulse_oximetry",
+      "classification": "relevant_optional",
+      "pointType": "pulse_oximetry",
+      "sites": []
+    },
+    {
+      "type": "temperature",
+      "classification": "relevant_optional",
+      "pointType": "temperature",
+      "sites": []
+    },
+    {
+      "type": "carotid_pulse",
+      "classification": "relevant_optional",
+      "pointType": "carotid_pulse",
+      "sites": []
+    },
+    {
+      "type": "jugular_venous_pressure",
+      "classification": "relevant_optional",
+      "pointType": "jugular_venous_pressure",
+      "sites": []
+    },
+    {
+      "type": "apex_beat",
+      "classification": "relevant_optional",
+      "pointType": "apex_beat",
+      "sites": []
+    },
+    {
+      "type": "heaves_and_thrills",
+      "classification": "relevant_optional",
+      "pointType": "heaves_and_thrills",
+      "sites": []
+    },
+    {
+      "type": "ankle_oedema",
+      "classification": "relevant_optional",
+      "pointType": "ankle_oedema",
+      "sites": []
+    }
+  ],
+  "reasoning": [
+    {
+      "id": "D01",
+      "prompt": "What is your leading diagnosis?",
+      "options": [
+        {
+          "id": "asthma",
+          "label": "Late-onset asthma",
+          "credit": 0
+        },
+        {
+          "id": "anaemia",
+          "label": "Iron deficiency anaemia",
+          "credit": 0
+        },
+        {
+          "id": "mitral",
+          "label": "Mitral stenosis with atrial fibrillation",
+          "credit": 1
+        },
+        {
+          "id": "lupus",
+          "label": "Systemic lupus erythematosus",
+          "credit": 0
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "prompt": "Which finding pattern best supports your leading diagnosis?",
+      "options": [
+        {
+          "id": "pale",
+          "label": "Pale skin, heavy periods and a regular fast pulse",
+          "credit": 0
+        },
+        {
+          "id": "valve",
+          "label": "Childhood rheumatic fever, an irregular pulse and a low diastolic murmur",
+          "credit": 1
+        },
+        {
+          "id": "wheeze",
+          "label": "Wheeze that changes from day to day and improves with an inhaler",
+          "credit": 0
+        },
+        {
+          "id": "sun",
+          "label": "A facial rash that gets worse in sunlight, with painful joints",
+          "credit": 0
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "prompt": "Which alternative and comparison best fit the history?",
+      "options": [
+        {
+          "id": "anxiety",
+          "label": "Anxiety is most likely because the palpitations come on suddenly",
+          "credit": 0
+        },
+        {
+          "id": "asthma",
+          "label": "Asthma is most likely because she coughs and wakes at night",
+          "credit": 0
+        },
+        {
+          "id": "none",
+          "label": "No alternative needs consideration because there is no chest pain",
+          "credit": 0
+        },
+        {
+          "id": "lv",
+          "label": "Heart muscle disease is an alternative, but the rheumatic fever and murmur make it less likely",
+          "credit": 1
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "prompt": "What is the most appropriate next step for this patient?",
+      "options": [
+        {
+          "id": "inhaler",
+          "label": "Start an inhaler and review her breathing in one month",
+          "credit": 0
+        },
+        {
+          "id": "cardiology",
+          "label": "Urgent referral to a heart specialist (cardiology)",
+          "credit": 1
+        },
+        {
+          "id": "reassure",
+          "label": "Reassure her and suggest more exercise",
+          "credit": 0
+        },
+        {
+          "id": "annual",
+          "label": "Repeat the ECG at the next annual visit only",
+          "credit": 0
+        }
+      ]
+    }
+  ]
+}
